@@ -1,0 +1,21 @@
+{
+  "name": "biblioteca-callbacks-json",
+  "version": "1.0.0",
+  "description": "Gestión de una biblioteca de libros usando JSON para los datos y callbacks para simular operaciones asincrónicas de lectura/escritura. Proyecto de práctica de callbacks y JSON con JavaScript (ES6+).",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "keywords": [
+    "callbacks",
+    "json",
+    "asincronicidad",
+    "biblioteca",
+    "javascript",
+    "es6",
+    "devf"
+  ],
+  "author": "Don-Riko",
+  "license": "MIT"
+}
