@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <title>📚 Biblioteca — Callbacks y JSON</title>
+    <style>
+      :root {
+        --primario: #4338ca;
+        --primario-osc: #3730a3;
+        --disponible: #16a34a;
+        --prestado: #dc2626;
+        --tarjeta: #ffffff;
+        --texto: #0f172a;
+        --gris: #64748b;
+        --borde: #e2e8f0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: linear-gradient(135deg, #e0e7ff, #f1f5f9);
+        color: var(--texto);
+        min-height: 100vh;
+        padding: 24px 16px;
+      }
+      .container {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      header h1 {
+        margin: 0 0 6px;
+        font-size: 1.9rem;
+      }
+      header p {
+        margin: 0;
+        color: var(--gris);
+      }
+      .card {
+        background: var(--tarjeta);
+        border-radius: 16px;
+        padding: 22px 24px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        margin-bottom: 22px;
+      }
+      .card h2 {
+        margin-top: 0;
+        font-size: 1.1rem;
+      }
+      label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--gris);
+        display: block;
+        margin-bottom: 6px;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 1rem;
+        margin-bottom: 12px;
+      }
+      .fila {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      button {
+        background: var(--primario);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 11px 18px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background: var(--primario-osc);
+      }
+      .msg {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        min-height: 1.2em;
+      }
+      .msg.ok {
+        color: var(--disponible);
+      }
+      .msg.error {
+        color: var(--prestado);
+      }
+      .toolbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .toolbar input {
+        flex: 1;
+        margin-bottom: 0;
+        min-width: 160px;
+      }
+      .toolbar select {
+        width: auto;
+        margin-bottom: 0;
+      }
+      ul#lista {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+      }
+      li.libro {
+        border: 1px solid var(--borde);
+        border-left: 5px solid var(--disponible);
+        border-radius: 12px;
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      li.libro.prestado {
+        border-left-color: var(--prestado);
+      }
+      .libro-info .titulo {
+        font-weight: 700;
+      }
+      .libro-info .meta {
+        color: var(--gris);
+        font-size: 0.88rem;
+        margin-top: 3px;
+      }
+      .libro-derecha {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .estado {
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .estado.disp {
+        background: #dcfce7;
+        color: var(--disponible);
+      }
+      .estado.prest {
+        background: #fee2e2;
+        color: var(--prestado);
+      }
+      .btn-toggle {
+        background: transparent;
+        color: var(--primario-osc);
+        border: 1px solid var(--primario);
+        padding: 5px 10px;
+        font-size: 0.8rem;
+      }
+      .btn-toggle:hover {
+        background: var(--primario);
+        color: #fff;
+      }
+      .cargando,
+      .vacio {
+        text-align: center;
+        color: var(--gris);
+        padding: 24px 10px;
+      }
+      details {
+        margin-top: 10px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--primario-osc);
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      pre {
+        background: #1e293b;
+        color: #e2e8f0;
+        padding: 14px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.82rem;
+        margin-top: 10px;
+      }
+      footer {
+        text-align: center;
+        color: var(--gris);
+        font-size: 0.85rem;
+        margin-top: 24px;
+      }
+      footer a {
+        color: var(--primario-osc);
+      }
+      @media (max-width: 520px) {
+        .fila {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>📚 Biblioteca de Libros</h1>
+        <p>Callbacks y JSON — lectura/escritura asíncrona simulada — DEV.F Módulo III</p>
+      </header>
+
+      <section class="card">
+        <h2>Agregar libro</h2>
+        <form id="form-libro">
+          <div class="fila">
+            <div>
+              <label for="titulo">Título</label>
+              <input type="text" id="titulo" placeholder="Ej. Rayuela" required />
+            </div>
+            <div>
+              <label for="autor">Autor</label>
+              <input type="text" id="autor" placeholder="Ej. Julio Cortázar" />
+            </div>
+          </div>
+          <div class="fila">
+            <div>
+              <label for="genero">Género</label>
+              <input type="text" id="genero" placeholder="Ej. Novela" />
+            </div>
+            <div>
+              <label for="disponible">Estado inicial</label>
+              <select id="disponible">
+                <option value="true">Disponible</option>
+                <option value="false">Prestado</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit">Agregar al inventario</button>
+        </form>
+        <div class="msg" id="msg"></div>
+      </section>
+
+      <section class="card">
+        <h2>Inventario</h2>
+        <div class="toolbar">
+          <input type="text" id="busqueda" placeholder="Buscar por título o autor..." />
+          <select id="filtro">
+            <option value="todos">Todos</option>
+            <option value="disponible">Disponibles</option>
+            <option value="prestado">Prestados</option>
+          </select>
+        </div>
+        <ul id="lista"></ul>
+
+        <details>
+          <summary>Ver JSON almacenado</summary>
+          <pre id="json"></pre>
+        </details>
+      </section>
+
+      <footer>
+        Código fuente en
+        <a
+          href="https://github.com/Don-Riko/DEV.F-EXT_FRONTEND-ModuloIII_Callback-JSON-"
+          target="_blank"
+          rel="noopener"
+          >GitHub</a
+        >. Datos base del gist del sensei.
+      </footer>
+    </div>
+
+    <!-- Importamos el MISMO módulo de lógica usado en consola (ES Modules) -->
+    <script type="module" src="./src/ui.js?v=1"></script>
+  </body>
+</html>
